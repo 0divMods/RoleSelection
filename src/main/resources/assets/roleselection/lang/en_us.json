@@ -1,0 +1,8 @@
+{
+  "message.roleselection.applied": "Starting role applied: %s",
+  "message.roleselection.invalid_selection": "That starting role is no longer available.",
+  "message.roleselection.no_roles": "No valid starting roles are configured.",
+  "screen.roleselection.confirm": "Choose Role",
+  "screen.roleselection.select_prompt": "Select a role to continue",
+  "screen.roleselection.selected": "Selected: %s"
+}

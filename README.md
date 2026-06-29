@@ -284,5 +284,5 @@ Main code locations:
 
 ## Project Links
 
-- Repository: https://github.com/0dividedby0/RoleSelection
-- Issues: https://github.com/0dividedby0/RoleSelection/issues
+- Repository: https://github.com/0divMods/RoleSelection
+- Issues: https://github.com/0divMods/RoleSelection/issues

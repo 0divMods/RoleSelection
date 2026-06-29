@@ -361,12 +361,15 @@ public record RoleSelectionConfigData(
             "feet": { "item": "minecraft:leather_boots" }
           },
           "items": [
-            { "item": "minecraft:wooden_sword", "count": 1, "slot": 0 },
+            { "item": "minecraft:stone_sword", "count": 1, "slot": 0 },
             { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
             { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
-            { "item": "minecraft:bread", "count": 16, "slot": 3 },
-            { "item": "minecraft:torch", "count": 32, "slot": 4 },
-            { "item": "minecraft:oak_planks", "count": 32, "slot": 5 }
+            { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+            { "item": "minecraft:bread", "count": 16, "slot": 4 },
+            { "item": "minecraft:torch", "count": 32, "slot": 5 },
+            { "item": "minecraft:oak_planks", "count": 48, "slot": 6 },
+            { "item": "minecraft:oak_sapling", "count": 4, "slot": 7 },
+            { "item": "minecraft:wheat_seeds", "count": 16, "slot": 8 }
           ],
           "effects": []
         }
@@ -386,9 +389,15 @@ public record RoleSelectionConfigData(
           "offhand": { "item": "minecraft:shield" },
           "items": [
             { "item": "minecraft:iron_sword", "count": 1, "slot": 0 },
-            { "item": "minecraft:bread", "count": 16, "slot": 1 },
-            { "item": "minecraft:cooked_beef", "count": 8, "slot": 2 },
-            { "item": "minecraft:torch", "count": 16, "slot": 3 }
+            { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
+            { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+            { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+            { "item": "minecraft:bread", "count": 16, "slot": 4 },
+            { "item": "minecraft:cooked_beef", "count": 8, "slot": 5 },
+            { "item": "minecraft:cobblestone", "count": 48, "slot": 6 },
+            { "item": "minecraft:torch", "count": 16, "slot": 7 },
+            { "item": "minecraft:oak_sapling", "count": 4, "slot": 8 },
+            { "item": "minecraft:wheat_seeds", "count": 16, "slot": 9 }
           ],
           "effects": [
             { "effect": "minecraft:absorption", "duration": 3600, "amplifier": 1 }
@@ -409,10 +418,16 @@ public record RoleSelectionConfigData(
           },
           "items": [
             { "item": "minecraft:stone_sword", "count": 1, "slot": 0 },
-            { "item": "minecraft:bread", "count": 20, "slot": 1 },
-            { "item": "minecraft:glowstone_dust", "count": 16, "slot": 2 },
-            { "item": "minecraft:golden_apple", "count": 2, "slot": 3 },
-            { "item": "minecraft:splash_potion", "count": 2, "slot": 4, "nbt": "{Potion:\\"minecraft:strong_healing\\"}" }
+            { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
+            { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+            { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+            { "item": "minecraft:bread", "count": 20, "slot": 4 },
+            { "item": "minecraft:golden_apple", "count": 2, "slot": 5 },
+            { "item": "minecraft:splash_potion", "count": 2, "slot": 6, "nbt": "{Potion:\\"minecraft:strong_healing\\"}" },
+            { "item": "minecraft:glowstone_dust", "count": 16, "slot": 7 },
+            { "item": "minecraft:oak_planks", "count": 32, "slot": 8 },
+            { "item": "minecraft:oak_sapling", "count": 4, "slot": 9 },
+            { "item": "minecraft:wheat_seeds", "count": 16, "slot": 10 }
           ],
           "effects": [
             { "effect": "minecraft:regeneration", "duration": 1200, "amplifier": 0 },
@@ -428,17 +443,23 @@ public record RoleSelectionConfigData(
           "description": "Seeds, tools, and utility supplies for a quick settlement start.",
           "armor": {
             "head": { "item": "minecraft:leather_helmet" },
+            "chest": { "item": "minecraft:leather_chestplate" },
+            "legs": { "item": "minecraft:leather_leggings" },
             "feet": { "item": "minecraft:leather_boots" }
           },
           "items": [
             { "item": "minecraft:stone_hoe", "count": 1, "slot": 0 },
             { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
-            { "item": "minecraft:wheat_seeds", "count": 32, "slot": 2 },
-            { "item": "minecraft:carrot", "count": 24, "slot": 3 },
-            { "item": "minecraft:potato", "count": 24, "slot": 4 },
-            { "item": "minecraft:bone_meal", "count": 16, "slot": 5 },
-            { "item": "minecraft:bread", "count": 12, "slot": 6 },
-            { "item": "minecraft:water_bucket", "count": 1, "slot": 7 }
+            { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+            { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+            { "item": "minecraft:bread", "count": 12, "slot": 4 },
+            { "item": "minecraft:wheat_seeds", "count": 32, "slot": 5 },
+            { "item": "minecraft:carrot", "count": 24, "slot": 6 },
+            { "item": "minecraft:potato", "count": 24, "slot": 7 },
+            { "item": "minecraft:bone_meal", "count": 16, "slot": 8 },
+            { "item": "minecraft:water_bucket", "count": 1, "slot": 9 },
+            { "item": "minecraft:oak_planks", "count": 32, "slot": 10 },
+            { "item": "minecraft:oak_sapling", "count": 4, "slot": 11 }
           ],
           "effects": [
             { "effect": "minecraft:haste", "duration": 2400, "amplifier": 0 }
@@ -459,11 +480,17 @@ public record RoleSelectionConfigData(
           },
           "items": [
             { "item": "minecraft:stone_sword", "count": 1, "slot": 0 },
-            { "item": "minecraft:bow", "count": 1, "slot": 1 },
-            { "item": "minecraft:arrow", "count": 32, "slot": 2 },
-            { "item": "minecraft:bread", "count": 16, "slot": 3 },
-            { "item": "minecraft:torch", "count": 32, "slot": 4 },
-            { "item": "minecraft:oak_boat", "count": 1, "slot": 5 }
+            { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
+            { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+            { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+            { "item": "minecraft:bow", "count": 1, "slot": 4 },
+            { "item": "minecraft:arrow", "count": 32, "slot": 5 },
+            { "item": "minecraft:bread", "count": 16, "slot": 6 },
+            { "item": "minecraft:torch", "count": 32, "slot": 7 },
+            { "item": "minecraft:oak_boat", "count": 1, "slot": 8 },
+            { "item": "minecraft:oak_planks", "count": 32, "slot": 9 },
+            { "item": "minecraft:oak_sapling", "count": 4, "slot": 10 },
+            { "item": "minecraft:wheat_seeds", "count": 16, "slot": 11 }
           ],
           "effects": [
             { "effect": "minecraft:speed", "duration": 3600, "amplifier": 0 }

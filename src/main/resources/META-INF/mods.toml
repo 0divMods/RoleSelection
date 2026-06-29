@@ -1,13 +1,14 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/0dividedby0"
+issueTrackerURL="https://github.com/0dividedby0/RoleSelection/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://github.com/0dividedby0"
+displayURL="https://github.com/0dividedby0/RoleSelection"
+logoFile="roleselection_logo.png"
 credits="${mod_credits}"
 authors="${mod_authors}"
 

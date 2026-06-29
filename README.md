@@ -2,6 +2,8 @@
 
 Forge mod for Minecraft 1.20.1 that gives each player a configurable starting role on their first login.
 
+Current release: **1.0.0**.
+
 Players can either:
 
 - receive one default role automatically
@@ -126,8 +128,13 @@ Example:
   "offhand": { "item": "minecraft:shield" },
   "items": [
     { "item": "minecraft:iron_sword", "count": 1, "slot": 0 },
-    { "item": "minecraft:bread", "count": 16, "slot": 1 },
-    { "item": "minecraft:cooked_beef", "count": 8, "slot": 2 }
+    { "item": "minecraft:stone_pickaxe", "count": 1, "slot": 1 },
+    { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+    { "item": "minecraft:stone_shovel", "count": 1, "slot": 3 },
+    { "item": "minecraft:bread", "count": 16, "slot": 4 },
+    { "item": "minecraft:cobblestone", "count": 48, "slot": 5 },
+    { "item": "minecraft:oak_sapling", "count": 4, "slot": 6 },
+    { "item": "minecraft:wheat_seeds", "count": 16, "slot": 7 }
   ],
   "effects": [
     { "effect": "minecraft:absorption", "duration": 3600, "amplifier": 1 }
@@ -204,6 +211,8 @@ The default generated configs include:
 - `farmer`
 - `scout`
 
+Each included role starts with basic survival coverage: a shovel, axe, pickaxe, food, armor, building material, a sapling, and seeds.
+
 These are intended as examples and can be edited, removed, or replaced.
 
 ## Adding A New Role
@@ -233,9 +242,13 @@ These are intended as examples and can be edited, removed, or replaced.
   "items": [
     { "item": "minecraft:iron_pickaxe", "count": 1, "slot": 0 },
     { "item": "minecraft:stone_shovel", "count": 1, "slot": 1 },
-    { "item": "minecraft:torch", "count": 64, "slot": 2 },
-    { "item": "minecraft:bread", "count": 16, "slot": 3 },
-    { "item": "minecraft:water_bucket", "count": 1, "slot": 4 }
+    { "item": "minecraft:stone_axe", "count": 1, "slot": 2 },
+    { "item": "minecraft:torch", "count": 64, "slot": 3 },
+    { "item": "minecraft:bread", "count": 16, "slot": 4 },
+    { "item": "minecraft:cobblestone", "count": 64, "slot": 5 },
+    { "item": "minecraft:oak_sapling", "count": 4, "slot": 6 },
+    { "item": "minecraft:wheat_seeds", "count": 16, "slot": 7 },
+    { "item": "minecraft:water_bucket", "count": 1, "slot": 8 }
   ],
   "effects": [
     { "effect": "minecraft:night_vision", "duration": 2400, "amplifier": 0 },
@@ -268,3 +281,8 @@ Main code locations:
 - `src/main/java/com/dividedby0/roleselection/config/RoleSelectionConfigData.java`
 - `src/main/java/com/dividedby0/roleselection/client/RoleSelectionScreen.java`
 - `src/main/java/com/dividedby0/roleselection/network/RoleSelectionNetwork.java`
+
+## Project Links
+
+- Repository: https://github.com/0dividedby0/RoleSelection
+- Issues: https://github.com/0dividedby0/RoleSelection/issues

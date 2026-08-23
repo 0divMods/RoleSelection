@@ -2,7 +2,7 @@
 
 Forge mod for Minecraft 1.20.1 that gives each player a configurable starting role on their first login.
 
-Current release: **1.0.0**.
+Current release: **1.0.1**.
 
 Players can either:
 
@@ -28,6 +28,8 @@ Each role can define:
 - Supports fixed slot placement with fallback to inventory or dropping if full
 - Supports optional inventory clearing before the role is applied
 - Supports optional armor replacement behavior
+- Protects first-time players from damage and hostile targeting while the role picker is open
+- Keeps protection active for 10 seconds after a role is selected so the world can finish loading safely
 
 ## Compatibility
 
@@ -45,7 +47,7 @@ Run:
 
 Built jar:
 
-- `build/libs/roleselection-1.0.0.jar`
+- `build/libs/roleselection-1.0.1.jar`
 
 ## How It Works
 
@@ -54,6 +56,8 @@ On the first world login for a player, the mod checks whether that player has al
 - If the player already got a role, nothing happens
 - If selection is enabled and more than one role exists, the player sees the role selection UI
 - If selection is disabled, or only one role is available, the default role is applied automatically
+- While selection is pending, incoming attacks are canceled and hostile mobs cannot acquire the player as a target
+- After selection, the player remains protected for 10 seconds
 
 The chosen role is only granted once per player.
 

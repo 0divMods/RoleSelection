@@ -24,6 +24,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -31,6 +34,8 @@ public final class RoleSelectionHandler {
     private static final String ROLE_GRANTED_KEY = "RoleSelection_Granted";
     private static final String SELECTION_PENDING_KEY = "RoleSelection_Pending";
     private static final String CHOSEN_ROLE_KEY = "RoleSelection_SelectedRole";
+    private static final String PROTECTED_UNTIL_KEY = "RoleSelection_ProtectedUntil";
+    private static final long POST_SELECTION_PROTECTION_TICKS = 20L * 10L;
 
     private RoleSelectionHandler() {
     }
@@ -82,6 +87,37 @@ public final class RoleSelectionHandler {
         if (!originalData.isEmpty()) {
             event.getEntity().getPersistentData().put(Player.PERSISTED_NBT_TAG, originalData.copy());
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerAttacked(LivingAttackEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && isProtected(player)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerHurt(LivingHurtEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && isProtected(player)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
+        if (event.getNewTarget() instanceof ServerPlayer player && isProtected(player)) {
+            event.setCanceled(true);
+        }
+    }
+
+    private static boolean isSelectionPending(ServerPlayer player) {
+        return getModData(player).getBoolean(SELECTION_PENDING_KEY)
+            && !getModData(player).getBoolean(ROLE_GRANTED_KEY);
+    }
+
+    private static boolean isProtected(ServerPlayer player) {
+        return isSelectionPending(player)
+            || getModData(player).getLong(PROTECTED_UNTIL_KEY) > player.serverLevel().getGameTime();
     }
 
     public static void handleSelection(ServerPlayer player, String roleId) {
@@ -145,6 +181,7 @@ public final class RoleSelectionHandler {
         modData.putBoolean(ROLE_GRANTED_KEY, true);
         modData.putBoolean(SELECTION_PENDING_KEY, false);
         modData.putString(CHOSEN_ROLE_KEY, role.id());
+        modData.putLong(PROTECTED_UNTIL_KEY, player.serverLevel().getGameTime() + POST_SELECTION_PROTECTION_TICKS);
 
         player.getInventory().setChanged();
         player.inventoryMenu.broadcastChanges();
